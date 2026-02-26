@@ -13,7 +13,7 @@ addpath(genpath('C:\Users\aledi\Documents\GitHub\VFIToolkit-matlab'))
 %% -------- Logging setup (TXT) -------------------------------------------
 
 % Write to current directory; change to a full path if you prefer:
-logName = 'results.txt';
+logName = 'results2.txt';
 
 fid = fopen(logName,'w');
 assert(fid>0, 'Could not open log file for writing: %s', logName);
