@@ -60,11 +60,16 @@ wait(g);
 f_manual();
 wait(g);
 
-disp('Benchmarking VFI with interp1 in Howard (GPU)...')
-time_interp = gputimeit(f_interp);
+T=100;
+time_interp=zeros(1,T);
+time_manual=zeros(1,T);
+for tt=1:T
+    disp('Benchmarking VFI with interp1 in Howard (GPU)...')
+    time_interp(tt) = gputimeit(f_interp);
 
-disp('Benchmarking VFI with manual interpolation in Howard (GPU)...')
-time_manual = gputimeit(f_manual);
+    disp('Benchmarking VFI with manual interpolation in Howard (GPU)...')
+    time_manual(tt) = gputimeit(f_manual);
+end
 
 % Run once to compare numerical outputs
 [V, policy, info] = fun_vfi_howard_interp1(n_a_fine,a_grid,z_grid,pi_z,ReturnFn,Params,vfoptions);
@@ -74,9 +79,9 @@ errV = gather(max(abs(V3(:)-V(:))));
 errP = gather(max(abs(policy3(:)-policy(:))));
 err  = max(errP,errV);
 
-fprintf('Time VFI with interp1 in Howard:              %.6f s\n', time_interp)
-fprintf('Time VFI with manual interpolation in Howard: %.6f s\n', time_manual)
-fprintf('Speed ratio (interp1/manual):                 %.3f\n', time_interp/time_manual)
+fprintf('Time VFI with interp1 in Howard:              %.6f s\n', mean(time_interp))
+fprintf('Time VFI with manual interpolation in Howard: %.6f s\n', mean(time_manual))
+fprintf('Speed ratio (interp1/manual):                 %.3f\n', mean(time_interp)/mean(time_manual))
 fprintf('Difference b/w two methods:                   %.6e\n', err)
 
 figure
